@@ -229,6 +229,11 @@ getProfileToken() => Promise<{ profileToken?: string; }>
 getDemographic() => Promise<{ demographic?: string; }>
 ```
 
+Gets the demographic stored for the signed-in profile, as a JSON string.
+
+Resolves without a `demographic` when the profile has none stored. Rejects only when the
+Sahha SDK reports an error.
+
 **Returns:** <code>Promise&lt;{ demographic?: string; }&gt;</code>
 
 --------------------

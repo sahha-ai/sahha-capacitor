@@ -199,18 +199,10 @@ public class SahhaPlugin : Plugin() {
         Sahha.getDemographic() { error, demographic ->
             if (error != null) {
                 call.reject(error)
-            } else if (demographic != null) {
-
-                // Need to handle possible null values
-                val gson = GsonBuilder().serializeNulls().create()
-
-                val demographicJson: String = gson.toJson(demographic)
-                Log.d("Sahha", demographicJson)
-                val data = JSObject()
-                data.put("demographic", demographicJson)
-                call.resolve(data)
             } else {
-                call.reject("Sahha demographic not available")
+                val data = demographicResult(demographic)
+                data.getString("demographic")?.let { Log.d("Sahha", it) }
+                call.resolve(data)
             }
         }
     }
@@ -653,3 +645,18 @@ internal fun parseDemographic(demographic: JSObject): SahhaDemographic = SahhaDe
     gender = demographic.getString("gender")?.ifEmpty { null },
     birthDate = demographic.getString("birthDate")?.ifEmpty { null },
 )
+
+/**
+ * Builds what getDemographic resolves with: the demographic as a JSON string under `demographic`,
+ * or an object without that key when the profile has no demographic stored (the SDK calls back
+ * with no error and no demographic).
+ */
+internal fun demographicResult(demographic: SahhaDemographic?): JSObject {
+    val data = JSObject()
+    if (demographic != null) {
+        // Fields the profile has not set are written as JSON nulls rather than left out.
+        val gson = GsonBuilder().serializeNulls().create()
+        data.put("demographic", gson.toJson(demographic))
+    }
+    return data
+}

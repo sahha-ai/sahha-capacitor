@@ -150,7 +150,9 @@ public class SahhaPlugin: CAPPlugin, CAPBridgedPlugin {
                     call.reject(encodingError.localizedDescription)
                 }
             } else {
-                call.reject("Sahha demographic is not available")
+                // No demographic stored for this profile: resolve with an object that has no
+                // `demographic`, the same as the Android bridge.
+                call.resolve([:])
             }
         }
     }
