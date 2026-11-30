@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 - Updated the `Sahha` iOS SDK dependency to `1.5.0`.
 - Updated the `ai.sahha.android:sahha-api` Android SDK dependency to `1.5.0`.
-- iOS: for a profile with no demographic stored, `getDemographic` now rejects with "Sahha demographic is not available", the same as Android, instead of the SDK's "No Content" error.
+- `getDemographic` now resolves without a `demographic` when the profile has none stored, on both platforms. It used to reject, so apps that relied on catching that rejection should check `response.demographic` instead. Errors from the Sahha SDK still reject.
 - Deprecated `SahhaDemographic.age`. It has never been sent to Sahha on either platform; send `birthDate` instead. It will be removed in the next major release.
 - iOS: HealthKit sync runs at most four queries at once across all sensors, and device lock and unlock events upload at high priority, alongside health data.
 - Android: diagnostic reports are queued and sent when the network is available, and only one sync cycle runs at a time.
