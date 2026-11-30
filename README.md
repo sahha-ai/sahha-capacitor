@@ -229,6 +229,11 @@ getProfileToken() => Promise<{ profileToken?: string; }>
 getDemographic() => Promise<{ demographic?: string; }>
 ```
 
+Gets the demographic stored for the signed-in profile, as a JSON string.
+
+Resolves without a `demographic` when the profile has none stored. Rejects only when the
+Sahha SDK reports an error.
+
 **Returns:** <code>Promise&lt;{ demographic?: string; }&gt;</code>
 
 --------------------
@@ -371,11 +376,11 @@ postSensorData() => Promise<void>
 
 #### SahhaDemographic
 
-| Prop            | Type                |
-| --------------- | ------------------- |
-| **`age`**       | <code>number</code> |
-| **`gender`**    | <code>string</code> |
-| **`birthDate`** | <code>string</code> |
+| Prop            | Type                | Description                                              |
+| --------------- | ------------------- | -------------------------------------------------------- |
+| **`age`**       | <code>number</code> | Deprecated. Not sent to Sahha; send `birthDate` instead. |
+| **`gender`**    | <code>string</code> |                                                          |
+| **`birthDate`** | <code>string</code> |                                                          |
 
 
 ### Enums

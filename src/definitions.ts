@@ -243,6 +243,11 @@ export interface SahhaSettings {
 }
 
 export interface SahhaDemographic {
+  /**
+   * Deprecated. Not sent to Sahha; send `birthDate` instead.
+   *
+   * @deprecated Not sent to Sahha; send `birthDate` instead. This property will be removed in the next major release.
+   */
   age?: number;
   gender?: string;
   birthDate?: string;
@@ -255,6 +260,12 @@ export interface SahhaPlugin {
   authenticateToken(options: { profileToken: string; refreshToken: string }): Promise<{ success: boolean }>;
   deauthenticate(): Promise<{ success: boolean }>;
   getProfileToken(): Promise<{ profileToken?: string }>;
+  /**
+   * Gets the demographic stored for the signed-in profile, as a JSON string.
+   *
+   * Resolves without a `demographic` when the profile has none stored. Rejects only when the
+   * Sahha SDK reports an error.
+   */
   getDemographic(): Promise<{ demographic?: string }>;
   postDemographic(options: { demographic: SahhaDemographic }): Promise<{ success: boolean }>;
   getSensorStatus(options: { sensors: SahhaSensor[] }): Promise<{ status: SahhaSensorStatus }>;
