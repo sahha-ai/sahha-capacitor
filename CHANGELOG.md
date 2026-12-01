@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.5.1] - 2026-12-01
+## [1.5.2] - 2026-12-01
 
 ### Added
 
@@ -13,7 +13,7 @@ All notable changes to this project will be documented in this file.
 
 - iOS and Android: `value` from `getScores` and `getBiomarkers` is now the JSON array itself, as text, so one `JSON.parse(value)` gives the array. Earlier versions encoded that text a second time: the first parse returned a string, and a second parse was needed to reach the array. If your app parses `value` twice, remove the second parse. An app that parses once and reads the result as an array now gets one.
 - iOS: that JSON is now the Sahha API's response as it was sent. Keys are in the API's order and the same on every call, and `/` is no longer written as `\/` (a unit reads `mg/dL`, not `mg\/dL`). The values are the same as before.
-- Updated the `Sahha` iOS SDK dependency to `1.5.1`.
+- Updated the `Sahha` iOS SDK dependency to `1.5.2`.
 - Updated the `ai.sahha.android:sahha-api` Android SDK dependency to `1.5.2`.
 - Android: diagnostic reports now say whether Android will let sync run as a `health` foreground service.
 - iOS: `getDemographic` now always returns the demographic as Sahha stores it: `gender` as `Male`, `Female` or `Gender Diverse`, and `birthDate` as a date-time such as `1990-05-20T00:00:00`. This matches Android. For the first hour after `postDemographic`, earlier versions returned the strings the app had posted (for example `female` and `1990-05-20`) and switched to the stored form afterwards. If your app compares the result with what it posted, or reads `birthDate` as a plain date, allow for the stored form.

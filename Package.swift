@@ -11,7 +11,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", branch: "main"),
-        .package(url: "https://github.com/sahha-ai/sahha-ios.git", exact: "1.5.1")
+        .package(url: "https://github.com/sahha-ai/sahha-ios.git", exact: "1.5.2")
     ],
     targets: [
         .target(
