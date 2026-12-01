@@ -146,7 +146,9 @@ window.getDemographic = () => {
             demographicFields.forEach((field) => {
                 const value = json[field];
                 if (value !== undefined && value !== null) {
-                    const stringValue = value.toString();
+                    // birthDate comes back as a date-time (1990-05-20T00:00:00). The date input
+                    // only accepts the date part and goes blank when given the whole string.
+                    const stringValue = field === "birthDate" ? value.toString().slice(0, 10) : value.toString();
                     $(field).value = stringValue;
                     localStorage.setItem(field, stringValue);
                 }

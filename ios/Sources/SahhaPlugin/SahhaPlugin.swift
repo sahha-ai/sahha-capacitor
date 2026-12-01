@@ -279,18 +279,9 @@ public class SahhaPlugin: CAPPlugin, CAPBridgedPlugin {
             if let error = error {
                 call.reject(error)
             } else if let scores = scores {
-                do {
-                    let jsonString = try self.encodeJson(scores)
-                    call.resolve(["value": jsonString])
-                } catch let encodingError {
-                    print(encodingError)
-                    Sahha.postError(
-                        framework: .capacitor,
-                        message: encodingError.localizedDescription,
-                        path: "SahhaCapacitor", method: "getScores",
-                        body: "jsonEncoder")
-                    call.reject(encodingError.localizedDescription)
-                }
+                // The SDK hands back JSON text (the Sahha API's array). Passed on as it is:
+                // encoding it again would make `value` a JSON string that contains the JSON.
+                call.resolve(["value": scores])
             } else {
                 call.reject("No scores found")
             }
@@ -348,18 +339,8 @@ public class SahhaPlugin: CAPPlugin, CAPBridgedPlugin {
             if let error = error {
                 call.reject(error)
             } else if let biomarkers = biomarkers {
-                do {
-                    let jsonString = try self.encodeJson(biomarkers)
-                    call.resolve(["value": jsonString])
-                } catch let encodingError {
-                    print(encodingError)
-                    Sahha.postError(
-                        framework: .capacitor,
-                        message: encodingError.localizedDescription,
-                        path: "SahhaCapacitor", method: "getBiomarkers",
-                        body: "jsonEncoder")
-                    call.reject(encodingError.localizedDescription)
-                }
+                // JSON text from the SDK, passed on as it is (see getScores).
+                call.resolve(["value": biomarkers])
             } else {
                 call.reject("No biomarkers found")
             }
