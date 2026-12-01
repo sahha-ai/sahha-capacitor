@@ -339,16 +339,7 @@ fun enableSensors(call: PluginCall) {
                 if (error != null) {
                     call.reject(error)
                 } else {
-                    val gson = GsonBuilder()
-                        .registerTypeAdapter(ZonedDateTime::class.java,
-                            JsonSerializer<ZonedDateTime> { src, _, _ ->
-                                JsonPrimitive(src.toString())
-                            }).create()
-                    val valueJson = gson.toJson(value)
-                    
-                    val data = JSObject()
-                    data.put("value", valueJson)
-                    call.resolve(data)
+                    call.resolve(jsonTextResult(value))
                 }
             }
         } else {
@@ -356,16 +347,7 @@ fun enableSensors(call: PluginCall) {
                 if (error != null) {
                     call.reject(error)
                 } else {
-                    val gson = GsonBuilder()
-                        .registerTypeAdapter(ZonedDateTime::class.java,
-                            JsonSerializer<ZonedDateTime> { src, _, _ ->
-                                JsonPrimitive(src.toString())
-                            }).create()
-                    val valueJson = gson.toJson(value)
-                    
-                    val data = JSObject()
-                    data.put("value", valueJson)
-                    call.resolve(data)
+                    call.resolve(jsonTextResult(value))
                 }
             }
         }
@@ -443,16 +425,7 @@ fun enableSensors(call: PluginCall) {
                 if (error != null) {
                     call.reject(error)
                 } else {
-                    val gson = GsonBuilder()
-                        .registerTypeAdapter(ZonedDateTime::class.java,
-                            JsonSerializer<ZonedDateTime> { src, _, _ ->
-                                JsonPrimitive(src.toString())
-                            }).create()
-                    val valueJson = gson.toJson(value)
-                    
-                    val data = JSObject()
-                    data.put("value", valueJson)
-                    call.resolve(data)
+                    call.resolve(jsonTextResult(value))
                 }
             }
         } else {
@@ -460,16 +433,7 @@ fun enableSensors(call: PluginCall) {
                 if (error != null) {
                     call.reject(error)
                 } else {
-                    val gson = GsonBuilder()
-                        .registerTypeAdapter(ZonedDateTime::class.java,
-                            JsonSerializer<ZonedDateTime> { src, _, _ ->
-                                JsonPrimitive(src.toString())
-                            }).create()
-                    val valueJson = gson.toJson(value)
-                    
-                    val data = JSObject()
-                    data.put("value", valueJson)
-                    call.resolve(data)
+                    call.resolve(jsonTextResult(value))
                 }
             }
         }
@@ -657,6 +621,21 @@ internal fun demographicResult(demographic: SahhaDemographic?): JSObject {
         // Fields the profile has not set are written as JSON nulls rather than left out.
         val gson = GsonBuilder().serializeNulls().create()
         data.put("demographic", gson.toJson(demographic))
+    }
+    return data
+}
+
+/**
+ * Builds what getScores and getBiomarkers resolve with: the SDK's JSON text under `value`, as it
+ * is. The SDK already hands back JSON (the Sahha API's array), so encoding it again would make
+ * `value` a JSON string that contains the JSON, and the app would have to parse it twice.
+ *
+ * An object without `value` when the SDK calls back with no error and no value.
+ */
+internal fun jsonTextResult(value: String?): JSObject {
+    val data = JSObject()
+    if (value != null) {
+        data.put("value", value)
     }
     return data
 }

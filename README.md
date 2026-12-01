@@ -290,6 +290,9 @@ enableSensors(options: { sensors: SahhaSensor[]; }) => Promise<{ status: SahhaSe
 getScores(options: { types: SahhaScoreType[]; startDateTime: number; endDateTime: number; }) => Promise<{ value: string; }>
 ```
 
+Resolves with the scores as the Sahha API sends them. `value` is a JSON array as text, so
+`JSON.parse(value)` gives the array. It is `[]` when there is nothing to return.
+
 | Param         | Type                                                                                  |
 | ------------- | ------------------------------------------------------------------------------------- |
 | **`options`** | <code>{ types: SahhaScoreType[]; startDateTime: number; endDateTime: number; }</code> |
@@ -304,6 +307,9 @@ getScores(options: { types: SahhaScoreType[]; startDateTime: number; endDateTime
 ```typescript
 getBiomarkers(options: { categories: SahhaBiomarkerCategory[]; types: SahhaBiomarkerType[]; startDateTime: number; endDateTime: number; }) => Promise<{ value: string; }>
 ```
+
+Resolves with the biomarkers as the Sahha API sends them. `value` is a JSON array as text, so
+`JSON.parse(value)` gives the array. It is `[]` when there is nothing to return.
 
 | Param         | Type                                                                                                                            |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
